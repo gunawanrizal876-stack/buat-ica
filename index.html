@@ -1,0 +1,230 @@
+    <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Private Universe ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff758f;
+            --bg-dark: #0f0c29;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg-dark); color: white; overflow: hidden; }
+
+        /* Background & Hearts */
+        .bg-gradient {
+            position: fixed; top: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, #0f0c29, #302b63, #591824, #ff4d6d);
+            background-size: 400% 400%; animation: moveBG 15s ease infinite alternate; z-index: -2;
+        }
+        @keyframes moveBG { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+
+        #heart-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .heart { position: absolute; color: var(--primary); animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+
+        /* Login */
+        #login-page {
+            position: fixed; top: 0; width: 100%; height: 100%; background: var(--bg-dark);
+            z-index: 1000; display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .pin-input {
+            background: var(--glass); border: 2px solid var(--primary); padding: 15px;
+            border-radius: 15px; color: white; font-size: 24px; text-align: center;
+            width: 200px; letter-spacing: 10px; outline: none; margin-bottom: 20px;
+        }
+
+        /* Main App */
+        #main-app { display: none; }
+        .page { height: calc(100vh - 70px); overflow-y: auto; padding: 25px; display: none; animation: fadeIn 0.5s; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .glass-card {
+            background: var(--glass); backdrop-filter: blur(15px); border-radius: 20px;
+            padding: 20px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        /* Avatar & Counter */
+        .avatars { display: flex; justify-content: center; align-items: center; gap: 15px; margin: 20px 0; }
+        .avatar { width: 80px; height: 80px; border-radius: 50%; border: 3px solid white; background-size: cover; }
+        .names { font-family: 'Dancing Script', cursive; font-size: 2.5rem; }
+        .days { font-size: 4rem; font-weight: 600; color: var(--primary); line-height: 1; }
+
+        /* Gallery & Plans */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .photo { width: 100%; height: 100px; border-radius: 10px; background-size: cover; background-position: center; border: 1px solid var(--glass); }
+        
+        .plan-item { background: rgba(255,255,255,0.05); padding: 10px; border-radius: 10px; margin-bottom: 8px; text-align: left; display: flex; align-items: center; gap: 10px; }
+        
+        /* Music Control */
+        #music-btn { position: fixed; top: 20px; right: 20px; z-index: 1100; background: var(--glass); padding: 10px; border-radius: 50%; cursor: pointer; }
+
+        /* Nav */
+        nav { position: fixed; bottom: 0; width: 100%; height: 70px; background: rgba(0,0,0,0.8); display: flex; justify-content: space-around; align-items: center; }
+        .nav-item { color: white; font-size: 11px; opacity: 0.5; text-align: center; cursor: pointer; }
+        .nav-item.active-nav { opacity: 1; color: var(--primary); }
+    </style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+<div id="heart-container"></div>
+
+ <audio id="mySong" loop>
+    <source id="music-source" src="lintang 1.mp3" type="audio/mpeg">
+</audio>
+
+<div id="music-btn" onclick="toggleMusic()">🎵</div>
+
+<div id="login-page">
+    <h2 style="font-family:'Dancing Script'; font-size: 2rem; margin-bottom:20px;">PIN Kita ❤️</h2>
+    <input type="password" id="pinField" class="pin-input" maxlength="4">
+    <button onclick="checkPin()" style="background:var(--primary); color:white; border:none; padding:10px 30px; border-radius:20px; font-weight:bold;">Buka Dunia Kita</button>
+</div>
+
+<div id="main-app">
+    <div id="home" class="page active">
+        <div class="glass-card">
+            <div class="avatars">
+                <div class="avatar" style="background-image: url('laki.jpg')"></div>
+                <span>❤️</span>
+                <div class="avatar" style="background-image: url('ica.jpg')"></div>
+            </div>
+            <h1 class="names">Rizal & Ica</h1>
+            <p class="days" id="day-counter">0</p>
+            <p>Hari Bersama</p>
+        </div>
+        <div class="glass-card">
+    <h3 style="font-family: 'Dancing Script'; font-size: 1.5rem; margin-bottom: 12px;">Playlist Kita 🎶</h3>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button onclick="changeMusic('lagu.mp3', 'Lagu Utama')" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid var(--primary); padding: 10px; border-radius: 12px; cursor: pointer;">🎵 Lagu Utama</button>
+   
+    </div>
+    <p id="now-playing" style="font-size: 10px; margin-top: 10px; opacity: 0.7;">Sedang diputar: Lagu Utama</p>
+</div>
+
+<div class="glass-card">
+    <h3 style="font-family: 'Dancing Script'; font-size: 1.8rem; margin-bottom: 10px;">Surat Untuk Ica 💌</h3>
+    <div id="letter-closed" onclick="openLetter()" style="cursor: pointer; padding: 10px;">
+        <span style="font-size: 40px;">✉️</span>
+        <p style="font-size: 11px;">Klik untuk baca pesan Rizal</p>
+    </div>
+    <div id="letter-open" style="display: none; animation: fadeIn 0.8s;">
+        <p style="font-style: italic; font-size: 13px; line-height: 1.6; color: #ffe5ec;">
+            "Hai Ica cantik, makasih ya udah nemenin Rizal sampai hari ini. Rizal sayang banget sama Ica! ❤️"
+        </p>
+        <button onclick="closeLetter()" style="margin-top: 10px; background: none; border: 1px solid var(--primary); color: white; border-radius: 8px; padding: 3px 10px; font-size: 10px;">Tutup</button>
+    </div>
+</div>
+
+    
+    
+<div class="glass-card">
+    <h3 style="font-family: 'Dancing Script'; font-size: 1.5rem; margin-bottom: 10px;">Playlist Rizal & Ica 🎵</h3>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button onclick="changeMusic('lagu.mp3', 'Lagu Utama')" style="background: var(--glass); color: white; border: 1px solid var(--primary); padding: 8px; border-radius: 10px;">🎵 Lagu Utama</button>
+        <button onclick="changeMusic('lintang.mp3', 'Lintang')" style="background: var(--glass); color: white; border: 1px solid var(--primary); padding: 8px; border-radius: 10px;">🎵 Lintang</button>
+    </div>
+    <p id="now-playing" style="font-size: 10px; margin-top: 10px; opacity: 0.7;">Sedang diputar: -</p>
+</div>
+
+        <div class="glass-card">
+            <h3 style="margin-bottom:10px;">Momen Kita 📸</h3>
+            <div class="grid" id="photo-grid"></div>
+            <input type="file" id="up" hidden onchange="addPhoto(event)">
+            <button onclick="document.getElementById('up').click()" style="margin-top:15px; width:100%; padding:10px; border-radius:10px; background:var(--primary); color:white; border:none;">Tambah Foto</button>
+        </div>
+    </div>
+
+    <div id="plans" class="page">
+        <h2 style="font-family:'Dancing Script'; font-size:2rem; text-align:center;">Bucket List 📝</h2>
+        <div class="glass-card" id="plan-list"></div>
+        <div class="glass-card">
+            <input type="text" id="planIn" placeholder="Tambah rencana..." style="width:70%; padding:8px; border-radius:5px; border:none;">
+            <button onclick="addPlan()" style="padding:8px 15px; background:var(--primary); color:white; border:none; border-radius:5px;">+</button>
+        </div>
+    </div>
+
+    <nav>
+        <div class="nav-item active-nav" onclick="nav('home', this)">🏠<br>Home</div>
+        <div class="nav-item" onclick="nav('plans', this)">📝<br>Rencana</div>
+    </nav>
+</div>
+
+<script>
+    const PIN = "1234"; // GANTI PIN DISINI
+    const START = new Date("2025-01-17"); // GANTI TANGGAL JADIAN DISINI
+
+    function checkPin() {
+        if(document.getElementById('pinField').value === PIN) {
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('main-app').style.display = 'block';
+            document.getElementById('mySong').play();
+            startHearts();
+            render();
+        } else { alert("PIN Salah!"); }
+    }
+
+    function nav(id, el) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active-nav'));
+        document.getElementById(id).classList.add('active');
+        el.classList.add('active-nav');
+    }
+
+    // Timer
+    setInterval(() => {
+        const diff = new Date() - START;
+        document.getElementById('day-counter').innerText = Math.floor(diff / (1000*60*60*24));
+    }, 1000);
+
+    // Hati
+    function startHearts() {
+        setInterval(() => {
+            const h = document.createElement('div');
+            h.innerHTML = '❤️'; h.className = 'heart';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.animationDuration = (Math.random()*3+2)+'s';
+            document.getElementById('heart-container').appendChild(h);
+            setTimeout(() => h.remove(), 5000);
+        }, 400);
+    }
+
+    // Musik
+    function toggleMusic() {
+        const s = document.getElementById('mySong');
+        s.paused ? s.play() : s.pause();
+    }
+
+    // Simpan Data (Foto & Plan)
+    let photos = JSON.parse(localStorage.getItem('pts') || '[]');
+    let plans = JSON.parse(localStorage.getItem('pls') || '[]');
+
+    function render() {
+        document.getElementById('photo-grid').innerHTML = photos.map(p => `<div class="photo" style="background-image:url('${p}')"></div>`).join('');
+        document.getElementById('plan-list').innerHTML = plans.map((p,i) => `<div class="plan-item"><input type="checkbox"> ${p}</div>`).join('');
+    }
+
+    function addPhoto(e) {
+        const r = new FileReader();
+        r.onload = () => { photos.push(r.result); localStorage.setItem('pts', JSON.stringify(photos)); render(); };
+        r.readAsDataURL(e.target.files[0]);
+    }
+
+    function addPlan() {
+        const i = document.getElementById('planIn');
+        if(!i.value) return;
+        plans.push(i.value);
+        localStorage.setItem('pls', JSON.stringify(plans));
+        i.value = ''; render();
+    }
+</script>
+</body>
+</html>
